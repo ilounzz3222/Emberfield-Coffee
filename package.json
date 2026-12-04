@@ -1,0 +1,8 @@
+{
+  "name": "emberfield-coffee",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test worker/checkout.test.js"
+  }
+}
