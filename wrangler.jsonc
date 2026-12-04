@@ -1,7 +1,7 @@
 {
   "name": "emberfield-coffee",
   "main": "worker/index.js",
-  "compatibility_date": "2026-12-05",
+  "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
