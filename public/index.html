@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5ec">
+    <meta name="description" content="Shop twelve specialty coffees at Emberfield Coffee. Find beans for your brewer and choose a bag size and grind.">
+    <meta name="referrer" content="no-referrer">
+    <meta property="og:title" content="Emberfield Coffee | Specialty Coffee">
+    <meta property="og:description" content="Explore twelve specialty coffees and find the one that suits your brewer.">
+    <title>Emberfield Coffee | Specialty Coffee</title>
+    <link rel="icon" href="assets/emberfield-mark.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" type="module"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shipping-bar">Free standard shipping on orders $45+</div>
+      <div class="nav-shell shell">
+        <a class="brand" href="#top" aria-label="Emberfield Coffee home">
+          <img src="assets/emberfield-mark.png" width="44" height="44" alt="">
+          <span class="brand-wordmark">Emberfield <span>Coffee</span></span>
+        </a>
+        <nav class="navigation" id="navigation" aria-label="Main navigation">
+          <a href="#coffee">Shop Coffee</a>
+          <a href="#brew-finder">Brew Finder</a>
+          <a href="#brew-guide">Brew Guide</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="search-trigger icon-button" id="search-trigger" type="button" aria-label="Search coffee"><span class="search-icon" aria-hidden="true"></span></button>
+          <button class="cart-trigger" id="cart-trigger" type="button" aria-haspopup="dialog" aria-controls="cart-dialog">
+            <span class="bag-icon" aria-hidden="true"></span><span class="cart-label">Bag</span><span class="cart-count" id="cart-count">0</span>
+          </button>
+          <button class="menu-toggle icon-button" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navigation"><span class="menu-icon" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <picture class="hero-visual">
+          <source media="(max-width: 48rem)" srcset="assets/emberfield-hero-mobile.webp">
+          <img src="assets/emberfield-hero.webp" width="1600" height="800" fetchpriority="high" alt="Emberfield Daybreak and Cloudline coffee bags beside a cup of coffee on forest-green stone">
+        </picture>
+        <div class="hero-inner shell">
+          <div class="hero-copy">
+            <p class="eyebrow">Specialty coffee</p>
+            <h1 id="hero-title">Find your kind<br> of <em>coffee.</em></h1>
+            <p>Bright single origins, deep espresso roasts, and mellow decafs. Get your beans whole or ground for your brewer.</p>
+            <div class="hero-actions">
+              <a class="button button-gold" href="#coffee">Shop all coffee</a>
+              <a class="button button-outline-light" href="#brew-finder">Find my coffee</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shop-section shell" id="coffee" aria-labelledby="shop-title">
+        <div class="section-head">
+          <div>
+            <h2 id="shop-title">Explore our coffees</h2>
+            <p>Find a fresh favorite by roast, origin, or tasting note.</p>
+          </div>
+          <p class="filter-status" id="filter-status" role="status"></p>
+        </div>
+        <div class="catalog-controls">
+          <div class="chips roast-filters" id="roast-filters" role="group" aria-label="Filter by roast">
+            <button class="chip" type="button" data-roast="all" aria-pressed="true">All coffee</button>
+            <button class="chip" type="button" data-roast="light" aria-pressed="false">Light</button>
+            <button class="chip" type="button" data-roast="medium" aria-pressed="false">Medium</button>
+            <button class="chip" type="button" data-roast="dark" aria-pressed="false">Dark</button>
+            <button class="chip" type="button" data-roast="decaf" aria-pressed="false">Decaf</button>
+          </div>
+          <div class="catalog-fields">
+            <label class="search-field" for="coffee-search">
+              <span class="sr-only">Search coffees by name, origin, or tasting note</span>
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="coffee-search" type="search" placeholder="Search coffee" autocomplete="off">
+            </label>
+            <label class="select-wrap sort-field" for="coffee-sort">
+              <span class="sr-only">Sort coffees</span>
+              <select id="coffee-sort">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to high</option>
+                <option value="price-desc">Price: High to low</option>
+                <option value="name">Name: A–Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+        <noscript><p>Enable JavaScript to browse the collection and check out.</p></noscript>
+      </section>
+
+      <section class="finder-section" id="brew-finder" aria-labelledby="finder-title">
+        <div class="finder-shell shell">
+          <div class="finder-copy">
+            <h2 id="finder-title">Find your brew match</h2>
+            <p>Tell us what you brew with and how you like your coffee.</p>
+            <fieldset class="finder-methods">
+              <legend>Brewing method</legend>
+              <div class="chips brew-methods" id="brew-methods">
+                <button class="chip" type="button" data-brew="pour-over" aria-pressed="true">Pour-over</button>
+                <button class="chip" type="button" data-brew="espresso" aria-pressed="false">Espresso</button>
+                <button class="chip" type="button" data-brew="moka-pot" aria-pressed="false">Moka pot</button>
+                <button class="chip" type="button" data-brew="french-press" aria-pressed="false">French press</button>
+                <button class="chip" type="button" data-brew="drip" aria-pressed="false">Coffee maker</button>
+              </div>
+            </fieldset>
+            <label class="profile-field" for="flavor-profile">
+              <span>Flavor preference</span>
+              <span class="select-wrap">
+                <select id="flavor-profile">
+                  <option value="any">Surprise me</option>
+                  <option value="bright">Bright and fruity</option>
+                  <option value="balanced">Balanced and sweet</option>
+                  <option value="rich">Deep and rich</option>
+                  <option value="decaf">Decaf</option>
+                </select>
+              </span>
+            </label>
+          </div>
+          <div class="finder-result" id="finder-result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="guide-section shell" id="brew-guide" aria-labelledby="guide-title">
+        <div class="guide-visual">
+          <img src="assets/emberfield-brew.webp" width="1280" height="1024" alt="A brushed steel kettle pouring water into a ceramic coffee dripper on an oak counter" loading="lazy">
+        </div>
+        <div class="guide-copy">
+          <p class="eyebrow">Brew guide</p>
+          <h2 id="guide-title">Brew at home</h2>
+          <p>Start with a recipe for your brewer and adjust to taste.</p>
+          <div class="recipes">
+            <details open>
+              <summary>Pour-over <span>15 g coffee / 250 g water</span></summary>
+              <ol><li>Rinse the paper filter and add medium-fine grounds.</li><li>Wet all the grounds with 45 g of water and wait 30 seconds.</li><li>Add the rest of the water in slow circles and let it drain.</li></ol>
+            </details>
+            <details>
+              <summary>French press <span>25 g coffee / 375 g water</span></summary>
+              <ol><li>Add coarse grounds and pour in the hot water.</li><li>Stir gently and steep for four minutes.</li><li>Press slowly and pour the coffee into a cup or carafe.</li></ol>
+            </details>
+            <details>
+              <summary>Espresso <span>18 g coffee / 36 g shot</span></summary>
+              <ol><li>Distribute finely ground coffee evenly in your basket and tamp level.</li><li>Pull the shot onto a scale and stop at about 36 g.</li><li>Adjust the grind and taste another shot.</li></ol>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-shell shell">
+        <a class="brand footer-brand" href="#top" aria-label="Emberfield Coffee home">
+          <img src="assets/emberfield-mark.png" width="52" height="52" alt="">
+          <span class="brand-wordmark">Emberfield <span>Coffee</span></span>
+        </a>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#coffee">Shop Coffee</a>
+          <a href="#brew-finder">Brew Finder</a>
+          <a href="#brew-guide">Brew Guide</a>
+          <button id="shipping-trigger" type="button" aria-haspopup="dialog" aria-controls="shipping-dialog">Shipping & checkout</button>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-title">
+      <div class="product-dialog-tools">
+        <button class="icon-button close-button" type="button" data-close="product-dialog" aria-label="Close coffee details" autofocus><span aria-hidden="true"></span></button>
+      </div>
+      <div class="product-dialog-layout">
+        <div class="product-dialog-visual"><img class="dialog-photo" id="product-photo" src="assets/emberfield-daybreak.webp" width="627" height="627" loading="lazy" alt=""></div>
+        <div class="product-dialog-copy">
+          <p class="eyebrow" id="product-origin"></p>
+          <h2 id="product-title"></h2>
+          <p class="dialog-notes" id="product-notes"></p>
+          <p class="dialog-description" id="product-description"></p>
+          <p class="product-facts" id="product-facts"></p>
+          <form id="product-form">
+            <fieldset class="size-field">
+              <legend>Bag size</legend>
+              <div class="size-options" id="size-options"></div>
+            </fieldset>
+            <div class="grind-field">
+              <label for="grind">Grind</label>
+              <div class="select-wrap">
+                <select name="grind" id="grind">
+                  <option value="whole">Whole bean</option>
+                  <option value="espresso">Espresso (fine)</option>
+                  <option value="moka-pot">Moka pot (fine-medium)</option>
+                  <option value="pour-over">Pour-over (medium-fine)</option>
+                  <option value="drip">Coffee maker (medium)</option>
+                  <option value="french-press">French press (coarse)</option>
+                </select>
+              </div>
+            </div>
+            <button class="button button-primary add-button" type="submit"><span>Add to bag</span><span id="add-price"></span></button>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+      <div class="cart-layout">
+        <div class="cart-head">
+          <h2 id="cart-title" tabindex="-1">Your bag</h2>
+          <button class="icon-button close-button" type="button" data-close="cart-dialog" aria-label="Close bag" autofocus><span aria-hidden="true"></span></button>
+        </div>
+        <div class="cart-body" id="cart-body"></div>
+        <div class="cart-foot" id="cart-foot"></div>
+      </div>
+    </dialog>
+
+    <dialog class="info-dialog" id="shipping-dialog" aria-labelledby="shipping-title">
+      <button class="icon-button close-button" type="button" data-close="shipping-dialog" aria-label="Close shipping information" autofocus><span aria-hidden="true"></span></button>
+      <h2 id="shipping-title">Shipping &amp; checkout</h2>
+      <p>Standard shipping is $5 on bags under $45 and free when your subtotal reaches $45.</p>
+      <p>Stripe collects your payment and delivery address on its secure checkout page. Check your order total there before you pay.</p>
+    </dialog>
+
+    <div class="sr-only" id="announcement" role="status"></div>
+  </body>
+</html>
